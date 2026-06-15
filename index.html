@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文化消费学 - 课程主页</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        header h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .section h2 {
+            color: #667eea;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .lecture-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .lecture-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            border-left: 4px solid #667eea;
+            transition: transform 0.3s ease;
+        }
+
+        .lecture-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .lecture-card h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .lecture-card p {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 8px 16px;
+            background: #667eea;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 0.9em;
+            transition: background 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #5568d3;
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .resource-list {
+            list-style: none;
+        }
+
+        .resource-list li {
+            padding: 15px;
+            background: #f8f9fa;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .resource-list li:hover {
+            background: #e9ecef;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .qa-item {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .qa-item.question {
+            border-left: 4px solid #667eea;
+        }
+
+        .qa-item.answer {
+            border-left: 4px solid #28a745;
+            margin-left: 30px;
+        }
+
+        .qa-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .qa-author {
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .qa-date {
+            color: #999;
+            font-size: 0.85em;
+        }
+
+        .tab-container {
+            margin-bottom: 20px;
+        }
+
+        .tab-buttons {
+            display: flex;
+            gap: 10px;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 10px;
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            color: #666;
+            border-radius: 8px 8px 0 0;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+            padding-top: 20px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        footer {
+            text-align: center;
+            color: white;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .lecture-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #28a745;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .file-upload {
+            border: 2px dashed #667eea;
+            padding: 30px;
+            text-align: center;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .file-upload:hover {
+            background: #f0f0ff;
+        }
+
+        .file-upload i {
+            font-size: 3em;
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 文化消费学</h1>
+            <p>Cultural Consumption Studies | 2024年春季学期</p>
+            <p style="margin-top: 10px; color: #888;">授课教师：张教授 | 课程代码：CCS301 | 学分：3</p>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="#overview">课程概览</a></li>
+                <li><a href="#lectures">课件展示</a></li>
+                <li><a href="#resources">所有资料</a></li>
+                <li><a href="#assignments">作业提交</a></li>
+                <li><a href="#qa">互动问答</a></li>
+                <li><a href="#schedule">课程安排</a></li>
+            </ul>
+        </nav>
+
+        <!-- 课程概览 -->
+        <section id="overview" class="section">
+            <h2>📋 课程概览</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">16</div>
+                    <div class="stat-label">总课时</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">45</div>
+                    <div class="stat-label">选课学生</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">8</div>
+                    <div class="stat-label">作业次数</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">12</div>
+                    <div class="stat-label">参考资料</div>
+                </div>
+            </div>
+            
+            <h3 style="color: #667eea; margin-bottom: 15px;">课程简介</h3>
+            <p style="margin-bottom: 20px;">
+                本课程旨在探讨文化消费的理论基础、实践模式及其在社会发展中的作用。课程内容涵盖文化消费的历史演变、消费者行为分析、文化产品市场分析、数字化时代的文化消费特征等核心议题。通过理论学习与案例分析相结合，培养学生对文化消费现象的深入理解和分析能力。
+            </p>
+            
+            <h3 style="color: #667eea; margin-bottom: 15px;">学习目标</h3>
+            <ul style="margin-left: 20px; margin-bottom: 20px;">
+                <li>掌握文化消费的基本理论和研究方法</li>
+                <li>理解文化消费与社会发展的互动关系</li>
+                <li>能够分析当代文化消费现象和趋势</li>
+                <li>培养批判性思维和创新意识</li>
+            </ul>
+        </section>
+
+        <!-- 课件展示 -->
+        <section id="lectures" class="section">
+            <h2>📖 课件展示</h2>
+            <div class="tab-container">
+                <div class="tab-buttons">
+                    <button class="tab-btn active" onclick="showTab('all-lectures')">全部课件</button>
+                    <button class="tab-btn" onclick="showTab('recent-lectures')">最近更新</button>
+                    <button class="tab-btn" onclick="showTab('key-lectures')">重点课件</button>
+                </div>
+
+                <div id="all-lectures" class="tab-content active">
+                    <div class="lecture-grid">
+                        <div class="lecture-card">
+                            <h3>第1讲：文化消费学导论</h3>
+                            <p>📅 2024年2月20日 | 📝 张教授</p>
+                            <p>介绍文化消费学的基本概念、研究范畴和学科发展历程。</p>
+                            <a href="#" class="btn" onclick="viewLecture(1)">查看课件</a>
+                            <a href="#" class="btn btn-secondary" onclick="downloadLecture(1)">下载资料</a>
+                        </div>
+                        <div class="lecture-card">
+                            <h3>第2讲：文化消费的历史演变</h3>
+                            <p>📅 2024年2月27日 | 📝 张教授</p>
+                            <p>从古代到现代，文化消费形式的变迁及其社会背景分析。</p>
+                            <a href="#" class="btn" onclick="viewLecture(2)">查看课件</a>
+                            <a href="#" class="btn btn-secondary" onclick="downloadLecture(2)">下载资料</a>
+                        </div>
+                        <div class="lecture-card">
+                            <h3>第3讲：消费者行为理论</h3>
+                            <p>📅 2024年3月5日 | 📝 李副教授</p>
+                            <p>心理学视角下的文化消费决策过程和影响因素。</p>
+                            <a href="#" class="btn" onclick="viewLecture(3)">查看课件</a>
+                            <a href="#" class="btn btn-secondary" onclick="downloadLecture(3)">下载资料</a>
+                        </div>
+                        <div class="lecture-card">
+                            <h3>第4讲：文化产品市场分析</h3>
+                            <p>📅 2024年3月12日 | 📝 张教授</p>
+                            <p>文化市场的结构、竞争格局和营销策略研究。</p>
+                            <a href="#" class="btn" onclick="viewLecture(4)">查看课件</a>
+                            <a href="#" class="btn btn-secondary" onclick="downloadLecture(4)">下载资料</a>
+                        </div>
+                        <div class="lecture-card">
+                            <h3>第5讲：数字化与文化消费</h3>
+                            <p>📅 2024年3月19日 | 📝 王讲师</p>
+                            <p>互联网时代文化消费的新特征和新趋势。</p>
+                            <a href="#" class="btn" onclick="viewLecture(5)">查看课件</a>
+                            <a href="#" class="btn btn-secondary" onclick="downloadLecture(5)">下载资料</a>
+                        </div>
+                        <div class="lecture-card">
+                            <h3>第6讲：文化产业与消费</h3>
+                            <p>📅 2024年3月26日 | 📝 张教授</p>
+                            <p>文化产业的发展对文化消费的推动作用。</p>
+                            <a href="#" class="btn" onclick="viewLecture(6)">查看课件</a>
+                            <a href="#" class="btn btn-secondary" onclick="downloadLecture(6)">下载资料</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="recent-lectures" class="tab-content">
+                    <div class="lecture-grid">
+                        <div class="lecture-card">
+                            <h3>第6讲：文化产业与消费</h3>
+                            <p>📅 2024年3月26日 | 📝 张教授</p>
+                            <p>文化产业的发展对文化消费的推动作用。</p>
+                            <a href="#" class="btn" onclick="viewLecture(6)">查看课件</a>
+                            <a href="#" class="btn btn-secondary" onclick="downloadLecture(6)">下载资料</a>
+                        </div>
+                        <div class="lecture-card">
+                            <h3>第5讲：数字化与文化消费</h3>
+                            <p>📅 2024年3月19日 | 📝 王讲师</p>
+                            <p>互联网时代文化消费的新特征和新趋势。</p>
+                            <a href="#" class="btn" onclick="viewLecture(5)">查看课件</a>
+                            <a href="#" class="btn btn-secondary" onclick="downloadLecture(5)">下载资料</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="key-lectures" class="tab-content">
+                    <div class="lecture-grid">
+                        <div class="lecture-card" style="border-left-color: #ffc107;">
+                            <h3>⭐ 第1讲：文化消费学导论</h3>
+                            <p>📅 2024年2月20日 | 📝 张教授</p>
+                            <p>课程基础，必学内容！介绍文化消费学的基本概念和研究范畴。</p>
+                            <a href="#" class="btn" onclick="viewLecture(1)">查看课件</a>
+                            <a href="#" class="btn btn-secondary" onclick="downloadLecture(1)">下载资料</a>
+                        </div>
+                        <div class="lecture-card" style="border-left-color: #ffc107;">
+                            <h3>⭐ 第3讲：消费者行为理论</h3>
+                            <p>📅 2024年3月5日 | 📝 李副教授</p>
+                            <p>核心理论框架，考试重点！心理学视角下的消费决策分析。</p>
+                            <a href="#" class="btn" onclick="viewLecture(3)">查看课件</a>
+                            <a href="#" class="btn btn-secondary" onclick="downloadLecture(3)">下载资料</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 所有资料 -->
+        <section id="resources" class="section">
+            <h2>📁 所有资料</h2>
+            <div class="tab-container">
+                <div class="tab-buttons">
+                    <button class="tab-btn active" onclick="showResourceTab('required')">必读资料</button>
+                    <button class="tab-btn" onclick="showResourceTab('recommended')">推荐读物</button>
+                    <button class="tab-btn" onclick="showResourceTab('multimedia')">多媒体资源</button>
+                    <button class="tab-btn" onclick="showResourceTab('tools')">学习工具</button>
+                </div>
+
+                <div id="required" class="tab-content active">
+                    <ul class="resource-list">
+                        <li>
+                            <div>
+                                <strong>《文化消费学概论》</strong> - 张教授编著
+                                <br><small>出版社：北京大学出版社 | 2023年版</small>
+                            </div>
+                            <a href="#" class="btn" onclick="downloadResource('required1')">下载PDF</a>
+                        </li>
+                        <li>
+                            <div>
+                                <strong>《消费文化与现代社会》</strong> - 李泽厚
+                                <br><small>出版社：三联书店 | 2022年版</small>
+                            </div>
+                            <a href="#" class="btn" onclick="downloadResource('required2')">下载PDF</a>
+                        </li>
+                        <li>
+                            <div>
+                                <strong>《文化经济学原理》</strong> - 大卫·索罗斯比
+                                <br><small>出版社：商务印书馆 | 2021年版</small>
+                            </div>
+                            <a href="#" class="btn" onclick="downloadResource('required3')">下载PDF</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div id="recommended" class="tab-content">
+                    <ul class="resource-list">
+                        <li>
+                            <div>
+                                <strong>《娱乐至死》</strong> - 尼尔·波兹曼
+                                <br><small>拓展阅读：媒体文化批判经典</small>
+                            </div>
+                            <a href="#" class="btn" onclick="downloadResource('rec1')">查看详情</a>
+                        </li>
+                        <li>
+                            <div>
+                                <strong>《消费社会》</strong> - 让·鲍德里亚
+                                <br><small>拓展阅读：后现代消费理论</small>
+                            </div>
+                            <a href="#" class="btn" onclick="downloadResource('rec2')">查看详情</a>
+                        </li>
+                        <li>
+                            <div>
+                                <strong>《文化资本与社会炼金术》</strong> - 皮埃尔·布迪厄
+                                <br><small>拓展阅读：文化社会学经典</small>
+                            </div>
+                            <a href="#" class="btn" onclick="downloadResource('rec3')">查看详情</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div id="multimedia" class="tab-content">
+                    <ul class="resource-list">
+                        <li>
+                            <div>
+                                <strong>纪录片：《文化的力量》</strong>
+                                <br><small>时长：45分钟 | 央视制作</small>
+                            </div>
+                            <a href="#" class="btn" onclick="playVideo('doc1')">播放视频</a>
+                        </li>
+                        <li>
+                            <div>
+                                <strong>讲座视频：数字时代的文化消费</strong>
+                                <br><small>时长：90分钟 | 清华大学公开课</small>
+                            </div>
+                            <a href="#" class="btn" onclick="playVideo('lec1')">播放视频</a>
+                        </li>
+                    </ul>
+                </div>
+
+                <div id="tools" class="tab-content">
+                    <ul class="resource-list">
+                        <li>
+                            <div>
+                                <strong>文化消费调查问卷模板</strong>
+                                <br><small>用于课程实践项目</small>
+                            </div>
+                            <a href="#" class="btn" onclick="downloadResource('tool1')">下载模板</a>
+                        </li>
+                        <li>
+                            <div>
+                                <strong>数据分析工具包（SPSS教程）</strong>
+                                <br><small>统计分析入门指南</small>
+                            </div>
+                            <a href="#" class="btn" onclick="downloadResource('tool2')">下载教程</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- 作业提交 -->
+        <section id="assignments" class="section">
+            <h2>📝 作业提交</h2>
+            
+            <div class="lecture-grid" style="margin-bottom: 30px;">
+                <div class="lecture-card" style="border-left-color: #dc3545;">
+                    <h3>🔴 待提交：第三次作业</h3>
+                    <p>📅 截止日期：2024年4月15日 23:59</p>
+                    <p>题目：选择一个文化消费现象进行深入分析，撰写3000字研究报告。</p>
+                    <a href="#submit-form" class="btn" onclick="scrollToSubmit()">立即提交</a>
+                </div>
+                <div class="lecture-card" style="border-left-color: #ffc107;">
+                    <h3>🟡 批改中：第二次作业</h3>
+                    <p>📅 提交日期：2024年3月25日</p>
+                    <p>题目：文化产品市场调研报告</p>
+                    <span class="btn btn-secondary">等待成绩</span>
+                </div>
+                <div class="lecture-card" style="border-left-color: #28a745;">
+                    <h3>🟢 已完成：第一次作业</h3>
+                    <p>📅 提交日期：2024年3月10日</p>
+                    <p>题目：文化消费概念辨析</p>
+                    <span class="btn btn-secondary">成绩：92/100</span>
+                </div>
+            </div>
+
+            <div id="submit-form">
+                <h3 style="color: #667eea; margin-bottom: 20px;">提交新作业</h3>
+                <form onsubmit="submitAssignment(event)">
+                    <div class="form-group">
+                        <label for="assignment-select">选择作业：</label>
+                        <select id="assignment-select" required>
+                            <option value="">请选择作业...</option>
+                            <option value="3">第三次作业 - 文化消费现象分析</option>
+                            <option value="4">第四次作业 - 文化产业案例研究</option>
+                            <option value="5">第五次作业 - 数字化消费调研</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="student-name">姓名：</label>
+                        <input type="text" id="student-name" placeholder="请输入您的姓名" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="student-id">学号：</label>
+                        <input type="text" id="student-id" placeholder="请输入您的学号" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="assignment-title">作业标题：</label>
+                        <input type="text" id="assignment-title" placeholder="请输入作业标题" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="assignment-description">简要说明：</label>
+                        <textarea id="assignment-description" placeholder="请简要描述您的作业内容和主要观点..." required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>上传文件：</label>
+                        <div class="file-upload" onclick="document.getElementById('file-input').click()">
+                            <div>📎</div>
+                            <div>点击或拖拽文件到此处上传</div>
+                            <div style="font-size: 0.8em; color: #666; margin-top: 5px;">支持格式：PDF, DOC, DOCX, PPT, PPTX (最大10MB)</div>
+                        </div>
+                        <input type="file" id="file-input" style="display: none;" accept=".pdf,.doc,.docx,.ppt,.pptx" required>
+                        <div id="file-name" style="margin-top: 10px; color: #28a745;"></div>
+                    </div>
+                    
+                    <button type="submit" class="btn" style="padding: 12px 30px; font-size: 1.1em;">提交作业</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- 互动问答 -->
+        <section id="qa" class="section">
+            <h2>💬 互动问答</h2>
+            
+            <div style="margin-bottom: 30px;">
+                <h3 style="color: #667eea; margin-bottom: 15px;">提出新问题</h3>
+                <form onsubmit="submitQuestion(event)">
+                    <div class="form-group">
+                        <label for="qa-name">您的姓名：</label>
+                        <input type="text" id="qa-name" placeholder="请输入姓名" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="qa-category">问题分类：</label>
+                        <select id="qa-category" required>
+                            <option value="">请选择分类...</option>
+                            <option value="course-content">课程内容</option>
+                            <option value="assignment">作业相关</option>
+                            <option value="exam">考试疑问</option>
+                            <option value="resource">资料获取</option>
+                            <option value="other">其他问题</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="qa-question">问题内容：</label>
+                        <textarea id="qa-question" placeholder="请详细描述您的问题..." required></textarea>
+                    </div>
+                    
+                    <button type="submit" class="btn" style="padding: 12px 30px;">提交问题</button>
+                </form>
+            </div>
+
+            <h3 style="color: #667eea; margin-bottom: 15px;">热门问答</h3>
+            <div class="qa-item question">
+                <div class="qa-header">
+                    <span class="qa-author">李明同学</span>
+                    <span class="qa-date">2024-04-01 14:30</span>
+                </div>
+                <p>老师您好，请问第三次作业的分析框架应该采用哪种理论模型比较合适？课程中提到的几种模型都可以使用吗？</p>
+            </div>
+            <div class="qa-item answer">
+                <div class="qa-header">
+                    <span class="qa-author" style="color: #28a745;">张教授</span>
+                    <span class="qa-date">2024-04-01 16:45</span>
+                </div>
+                <p>李明同学你好！第三次作业可以选择以下任一理论框架：1) 布迪厄的文化资本理论；2) 鲍德里亚的消费社会理论；3) 霍尔的编码解码理论。建议根据你选择的具体文化消费现象来决定最合适的分析框架。如果有不确定的地方，可以在办公时间来找我讨论。</p>
+            </div>
+
+            <div class="qa-item question">
+                <div class="qa-header">
+                    <span class="qa-author">王芳同学</span>
+                    <span class="qa-date">2024-03-28 10:15</span>
+                </div>
+                <p>请问推荐读物中的《消费社会》这本书有中文版吗？在图书馆哪里可以找到？</p>
+            </div>
+            <div class="qa-item answer">
+                <div class="qa-header">
+                    <span class="qa-author" style="color: #28a745;">助教陈老师</span>
+                    <span class="qa-date">2024-03-28 11:30</span>
+                </div>
+                <p>王芳同学你好！《消费社会》有中文译本，由南京大学出版社出版。图书馆三楼社科阅览区可以借阅，索书号为F713.55/8。另外，电子资源库中也有电子版，可以通过学校图书馆网站访问。</p>
+            </div>
+
+            <div class="qa-item question">
+                <div class="qa-header">
+                    <span class="qa-author">张伟同学</span>
+                    <span class="qa-date">2024-03-25 09:20</span>
+                </div>
+                <p>期中考试的题型和范围是什么？会涉及案例分析题吗？</p>
+            </div>
+            <div class="qa-item answer">
+                <div class="qa-header">
+                    <span class="qa-author" style="color: #28a745;">张教授</span>
+                    <span class="qa-date">2024-03-25 14:00</span>
+                </div>
+                <p>张伟同学你好！期中考试包括三种题型：选择题（30%）、简答题（40%）和案例分析题（30%）。考试范围覆盖第1-6讲的内容，重点考察对基本概念的理解和运用理论分析实际问题的能力。复习时请重点关注课件中标注的重点内容。</p>
+            </div>
+        </section>
+
+        <!-- 课程安排 -->
+        <section id="schedule" class="section">
+            <h2>📅 课程安排</h2>
+            <div style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="background: #667eea; color: white;">
+                            <th style="padding: 12px; text-align: left;">周次</th>
+                            <th style="padding: 12px; text-align: left;">日期</th>
+                            <th style="padding: 12px; text-align: left;">主题</th>
+                            <th style="padding: 12px; text-align: left;">授课教师</th>
+                            <th style="padding: 12px; text-align: left;">作业</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="background: #f8f9fa;">
+                            <td style="padding: 12px; border-bottom: 1px solid #ddd;">第1周</td>
+                            <td style="padding: 12px; border-bottom: 1px solid #ddd;">2024-02-20</td>
+                            <td style="padding: 12px; border-bottom: 1px solid #ddd;">文化消费学导论</td>
+                            <td style="padding: 12px; border-bottom: 1px solid #ddd;">张教授</td>
+                            <td style="padding: 12px; border-bottom: 1px solid #ddd;">-</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 12px; border-bottom: 1px solid #ddd;">第2周</td>
+                            <td style="padding: 12px; border-bottom: 1px solid #ddd;">2024-02-27</td>
+                            <td style="padding: 12px; border-bottom: 1px solid #ddd;">文化消费的历史演变</td>
+                            <td style="padding: 12px; border-bottom: 1px solid #ddd;">张教授</td>
+                            <td style="padding: 12px; border-bottom: 1px solid #ddd;">-</td>
+                        </tr>
+                        <tr style="background: #f8f9fa;">
+                            <td style="padding: 12px; border-bottom: 1px solid #ddd;">第3周</td>
+                            <td style="padding: 12px; border-bottom: 1px solid #ddd;">2024-03-05</td>
+                            <td style="padding: 12px; border-bottom: 1px solid #ddd;">消费者行为理论</td>
+                            <td style="padding: 12px; border-bottom: 1px solid #ddd;">李副教授</td>
+                            <td style="padding: 12px; border-bottom: 1px solid #ddd;">作业1发布</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 12px; border-bottom: 1px solid #ddd;">第4周</td>
+                            <td style="padding: 12px; border-bottom: 1px solid #ddd;">2024-03-12</td>
+                            <td style="padding: 12px; border-bottom: 1px solid #ddd;">文化产品市场分析</td>
+                            <td style="padding: 12px; border-bottom: 1px solid #ddd;">张教授</td>
+                            <td style="padding: 12px; border-bottom: 1px solid #ddd;">作业1截止</td>
+                        </tr>
+                        <tr style="background: #f8f9fa;">
+                            <td style="padding: 12px; border-bottom: 1px solid #ddd;">第5周</td>
+                            <td style="padding: 12px; border-bottom: 1px solid #ddd;">2024-03-19</td>
+                            <td style="padding: 12px; border-bottom: 1px solid #ddd;">数字化与文化消费</td>
+                            <td style="padding: 12px; border-bottom: 1px solid #ddd;">王讲师</td>
+                            <td style="padding: 12px; border-bottom: 1px solid #ddd;">作业2发布</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 12px; border-bottom: 1px solid #ddd;">第6周</td>
+                            <td style="padding: 12px; border-bottom: 1px solid #ddd;">2024-03-26</td>
+                            <td style="padding: 12px; border-bottom: 1px solid #ddd;">文化产业与消费</td>
+                            <td style="padding: 12px; border-bottom: 1px solid #ddd;">张教授</td>
+                            <td style="padding: 12px; border-bottom: 1px solid #ddd;">-</td>
+                        </tr>
+                        <tr style="background: #fff3cd;">
+                            <td style="padding: 12px; border-bottom: 1px solid #ddd;">第7周</td>
+                            <td style="padding: 12px; border-bottom: 1px solid #ddd;">2024-04-02</td>
+                            <td style="padding: 12px; border-bottom: 1px solid #ddd;">期中考试</td>
+                            <td style="padding: 12px; border-bottom: 1px solid #ddd;">全体教师</td>
+                            <td style="padding: 12px; border-bottom: 1px solid #ddd;">作业2截止</td>
+                        </tr>
+                        <tr style="background: #f8f9fa;">
+                            <td style="padding: 12px; border-bottom: 1px solid #ddd;">第8周</td>
+                            <td style="padding: 12px; border-bottom: 1px solid #ddd;">2024-04-09</td>
+                            <td style="padding: 12px; border-bottom: 1px solid #ddd;">全球化与文化消费</td>
+                            <td style="padding: 12px; border-bottom: 1px solid #ddd;">张教授</td>
+                            <td style="padding: 12px; border-bottom: 1px solid #ddd;">作业3发布</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2024 文化消费学课程主页 | 版权所有</p>
+            <p style="margin-top: 10px; font-size: 0.9em;">
+                联系方式：zhang.professor@university.edu.cn | 办公室时间：每周三 14:00-16:00
+            </p>
+        </footer>
+    </div>
+
+    <!-- 通知提示 -->
+    <div id="notification" class="notification">
+        ✅ 操作成功！
+    </div>
+
+    <script>
+        // Tab切换功能
+        function showTab(tabId) {
+            const contents = document.querySelectorAll('#lectures .tab-content');
+            const buttons = document.querySelectorAll('#lectures .tab-btn');
+            
+            contents.forEach(content => content.classList.remove('active'));
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function showResourceTab(tabId) {
+            const contents = document.querySelectorAll('#resources .tab-content');
+            const buttons = document.querySelectorAll('#resources .tab-btn');
+            
+            contents.forEach(content => content.classList.remove('active'));
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(tabId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // 显示通知
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.classList.add('show');
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // 查看课件
+        function viewLecture(lectureId) {
+            event.preventDefault();
+            showNotification(`正在加载第${lectureId}讲课件...`);
+            // 实际应用中这里会打开课件查看器
+        }
+
+        // 下载课件
+        function downloadLecture(lectureId) {
+            event.preventDefault();
+            showNotification(`开始下载第${lectureId}讲资料...`);
+            // 实际应用中这里会触发文件下载
+        }
+
+        // 下载资源
+        function downloadResource(resourceId) {
+            event.preventDefault();
+            showNotification('开始下载资料...');
+            // 实际应用中这里会触发文件下载
+        }
+
+        // 播放视频
+        function playVideo(videoId) {
+            event.preventDefault();
+            showNotification('正在加载视频...');
+            // 实际应用中这里会打开视频播放器
+        }
+
+        // 滚动到提交表单
+        function scrollToSubmit() {
+            document.getElementById('submit-form').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 文件上传显示文件名
+        document.getElementById('file-input').addEventListener('change', function(e) {
+            const fileName = e.target.files[0]?.name;
+            if (fileName) {
+                document.getElementById('file-name').textContent = `已选择文件：${fileName}`;
+            }
+        });
+
+        // 提交作业
+        function submitAssignment(event) {
+            event.preventDefault();
+            const studentName = document.getElementById('student-name').value;
+            const assignmentTitle = document.getElementById('assignment-title').value;
+            
+            // 模拟提交
+            showNotification(`✓ ${studentName}同学的"${assignmentTitle}"已成功提交！`);
+            
+            // 重置表单
+            event.target.reset();
+            document.getElementById('file-name').textContent = '';
+        }
+
+        // 提交问题
+        function submitQuestion(event) {
+            event.preventDefault();
+            const qaName = document.getElementById('qa-name').value;
+            const qaQuestion = document.getElementById('qa-question').value;
+            
+            // 模拟提交
+            showNotification(`✓ ${qaName}同学的问题已成功提交！老师会尽快回复。`);
+            
+            // 重置表单
+            event.target.reset();
+        }
+
+        // 平滑滚动导航
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                targetSection.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
